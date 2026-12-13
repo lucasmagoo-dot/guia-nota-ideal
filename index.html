@@ -312,15 +312,16 @@ body.limpio .a.hl{outline:none}
   <!-- 5 · Métodos (prueba: debajo de la bajada) -->
   <div class="a metodos-top" data-ref="5">
     <span class="badge pedido">5</span>
+    <div class="mt-k">Cómo llegamos a este tema</div>
     <p>La nota surgió a partir de información relevante que compartió en sus redes una de las investigadoras que participó de los dos trabajos. Se basó en dos estudios científicos, publicados en 2025 y 2026, hechos por investigadores de la Universidad Nacional del Litoral (UNL) sobre arroyos y cuencas aportantes del río Paraná.</p>
     <details><summary>Ver más</summary><p>Se trata de un tema de especial relevancia por dos razones: en primer lugar, distintos efluentes industriales se vuelcan sin correcto tratamiento a los arroyos Espinillo y Crespo; por otro lado, los investigadores encontraron altas concentraciones de plaguicidas en los sedimentos de esos cursos de agua, algo que muestra que los contaminantes se depositaron hace ya tiempo. A su vez, se identificó que otro arroyo, llamado Las Tunas, comenzó siendo contaminado de la misma manera hace algunas décadas y hoy es un «arroyo muerto» que podría servir como referencia de lo que eventualmente puede suceder con los cursos de agua mencionados más arriba.</p><p>Para construir el artículo, se tomaron como base las investigaciones, se entrevistó a uno de los científicos principales que participó de ambos estudios y se consultó a la abogada de una organización ambiental de Entre Ríos que denunció esta situación ante la Justicia federal.</p></details>
   </div>
   <aside class="ref pedido" data-ref="5">
     <div class="ref-h"><span class="n">5</span><div><b>Métodos, debajo de la bajada</b></div></div>
     <dl>
-      <dt>El lector ve</dt><dd>Antes de empezar a leer, cómo se hizo la nota, sin título: el texto solo, la primera parte a la vista y el resto en «Ver más».</dd>
+      <dt>El lector ve</dt><dd>Antes de empezar a leer, cómo se hizo la nota, con el título «Cómo llegamos a este tema»: la primera parte a la vista y el resto en «Ver más».</dd>
       <dt>Por qué</dt><dd>Indicador «Métodos». TTP no fija dónde va, y permite usarlo solo cuando hace falta (notas en profundidad, investigaciones o temas polémicos).</dd>
-      <dt>Dos al cubo</dt><dd>El campo «Métodos» ya está en el CMS (Configuración). <span class="accion">Ajustar</span> cómo se muestra: debajo de la bajada, sin título, con el primer párrafo a la vista y el resto en «Ver más». Si está vacío, no se muestra nada.</dd>
+      <dt>Dos al cubo</dt><dd>El campo «Métodos» ya está en el CMS (Configuración). <span class="accion">Ajustar</span> cómo se muestra: debajo de la bajada, con el título «Cómo llegamos a este tema», el primer párrafo a la vista y el resto en «Ver más». Si está vacío, no se muestra nada.</dd>
       <dt>Schema</dt><dd><code>backstory</code>. No cambia por la ubicación.</dd>
     </dl>
   </aside>
@@ -529,7 +530,7 @@ body.limpio .a.hl{outline:none}
       <thead><tr><th>Dato</th><th>Dónde se carga hoy en beta</th><th>Qué falta</th></tr></thead>
       <tbody>
         <tr><td>Lugar (1)</td><td>Configuración › «Lugar» (texto)</td><td>Mostrarlo antes de la fecha y llevarlo a <code>dateline</code>.</td></tr>
-        <tr><td>Métodos (5)</td><td>Configuración › «Métodos» (texto largo)</td><td>Mostrarlo debajo de la bajada, sin título y con «Ver más», y llevarlo a <code>backstory</code>.</td></tr>
+        <tr><td>Métodos (5)</td><td>Configuración › «Métodos» (texto largo)</td><td>Mostrarlo debajo de la bajada, con el título «Cómo llegamos a este tema» y «Ver más», y llevarlo a <code>backstory</code>.</td></tr>
         <tr><td>Referencias (5)</td><td>Configuración › «Referencias» (una lista, con «Agregar»)</td><td>Mostrarla al final del texto y llevarla a <code>citation</code>.</td></tr>
         <tr><td>Corrección (4)</td><td>Configuración › Correcciones › «Fe de erratas» (cada una con fecha y hora)</td><td>Mostrarla al final del texto como «Corrección (fecha · hora): texto» y llevarla a <code>correction</code>.</td></tr>
         <tr><td>Tipo de nota (3)</td><td>No hay un campo: sale de la etiqueta «Tipo: …» entre las etiquetas de la nota. El selector «Tipo de contenido» de Configuración es otra cosa: elige la plantilla de la nota</td><td>Que la plantilla tome el tipo de esa etiqueta, la oculte de las etiquetas visibles y de <code>keywords</code>, y muestre la línea «Tipo de nota». Sin etiqueta, la nota sale como Noticias.</td></tr>
@@ -616,7 +617,7 @@ body.limpio .a.hl{outline:none}
         <li>Un solo bloque de la organización por página.</li>
       </ul></div>
       <div class="lista"><h4 style="color:#1f6b31">Agregar</h4><ul>
-        <li>Mostrar en la nota los campos que ya están en el CMS: Lugar y «Actualizado» junto a la fecha (1); Métodos debajo de la bajada, sin título y con «Ver más» (5); Referencias (5) y Corrección (4) al final del texto.</li>
+        <li>Mostrar en la nota los campos que ya están en el CMS: Lugar y «Actualizado» junto a la fecha (1); Métodos debajo de la bajada, con el título «Cómo llegamos a este tema» y «Ver más» (5); Referencias (5) y Corrección (4) al final del texto.</li>
         <li>Línea «Tipo de nota» al final del texto, con la definición en el ícono ⓘ (3).</li>
         <li>Sello de TTP junto a «Seguir a La Capital en Google», cuando TTP apruebe la incorporación (2).</li>
         <li>Cuadro del autor al pie de las notas firmadas: foto, nombre, cargo, especialidad y el botón «Ver biografía y sus notas» (6).</li>
