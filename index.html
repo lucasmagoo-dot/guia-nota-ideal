@@ -533,7 +533,7 @@ body.limpio .a.hl{outline:none}
         <tr><td>Referencias (5)</td><td>Configuración › «Referencias» (una lista, con «Agregar»)</td><td>Mostrarla al final del texto y llevarla a <code>citation</code>.</td></tr>
         <tr><td>Corrección (4)</td><td>Configuración › Correcciones › «Fe de erratas» (cada una con fecha y hora)</td><td>Mostrarla al final del texto como «Corrección (fecha · hora): texto» y llevarla a <code>correction</code>.</td></tr>
         <tr><td>Tipo de nota (3)</td><td>No hay un campo: sale de la etiqueta «Tipo: …» entre las etiquetas de la nota. El selector «Tipo de contenido» de Configuración es otra cosa: elige la plantilla de la nota</td><td>Que la plantilla tome el tipo de esa etiqueta, la oculte de las etiquetas visibles y de <code>keywords</code>, y muestre la línea «Tipo de nota». Sin etiqueta, la nota sale como Noticias.</td></tr>
-        <tr><td>Autor (6)</td><td>Contenido › «Autores» y «Información del autor» (No mostrar, No mostrar en portada, Mostrar nombre, Mostrar nombre e imagen)</td><td>Como todas las notas firmadas llevan el cuadro del autor al pie, con la foto, la firma de arriba va sin foto, aunque esté elegido «Mostrar nombre e imagen».</td></tr>
+        <tr><td>Autor (6)</td><td>Contenido › «Autores» y «Información del autor» (No mostrar, No mostrar en portada, Mostrar nombre, Mostrar nombre e imagen)</td><td>Como todas las notas firmadas llevan el cuadro del autor al pie, con la foto, la firma de arriba va sin foto, aunque esté elegido «Mostrar nombre e imagen». Si la nota tiene más de un autor, se agrega cada uno desde su ficha, en el orden de la firma.</td></tr>
         <tr><td>Fuente y Columnista invitado</td><td>Contenido › «Fuente» y «Columnista Invitado» (texto)</td><td>No los usamos. Agencias, invitados y periodistas de otros medios se cargan como autores, según los tipos de firma (abajo).</td></tr>
       </tbody>
     </table>
@@ -585,6 +585,20 @@ body.limpio .a.hl{outline:none}
       <div class="code"><div class="t">Organización <span>redacción propia</span></div><pre><span>{</span><span>  "@type": "Organization",</span><span>  "name": "Redacción La Capital",</span><span>  "parentOrganization": { "@id": "https://www.lacapital.com.ar/#organization" }</span><span>}</span></pre></div>
     </div>
 
+    <h3>Notas con más de un autor</h3>
+    <p>Cada autor se carga por separado desde su propia ficha, en el campo «Autores» de la nota, en el orden en que firman. El botón «Dos firmas», arriba de la firma de la nota, muestra cómo queda.</p>
+    <table class="tabla">
+      <thead><tr><th>Dónde</th><th>Cómo queda</th></tr></thead>
+      <tbody>
+        <tr><td>Firma</td><td>«Por Tomás Barrandeguy y Lucía Cuffia». Con tres o más: «Por A, B y C». Cada nombre enlaza a su página de autor.</td></tr>
+        <tr><td>Cuadro del autor (6)</td><td>Un cuadro por autor, en el orden de la firma. El primero lleva el título «Sobre los autores».</td></tr>
+        <tr><td>Schema</td><td><code>author</code> es una lista con un <code>Person</code> por autor, cada uno con el <code>@id</code> de su página y sus datos según su tipo de firma.</td></tr>
+      </tbody>
+    </table>
+    <div class="codes">
+      <div class="code"><div class="t">Dos autores <span>un Person por autor, en el orden de la firma</span></div><pre><span>"author": [</span><span>  {</span><span>    "@type": "Person",</span><span>    "@id": "https://www.lacapital.com.ar/tomas-barrandeguy-p180.html#author",</span><span>    "name": "Tomás Barrandeguy",</span><span>    "jobTitle": "Periodista",</span><span>    "worksFor": { "@id": "https://www.lacapital.com.ar/#organization" },</span><span>    "knowsAbout": [ … ], …</span><span>  },</span><span>  {</span><span>    "@type": "Person",</span><span>    "@id": "https://www.lacapital.com.ar/lucia-cuffia-p5000188.html#author",</span><span>    "name": "Lucía Cuffia",</span><span>    "jobTitle": "Periodista",</span><span>    "worksFor": { "@id": "https://www.lacapital.com.ar/#organization" },</span><span>    "knowsAbout": [ … ], …</span><span>  }</span><span>]</span></pre></div>
+    </div>
+
     <h2>Resumen para Dos al cubo</h2>
     <p class="lead">Lo que hay que tocar en la plantilla de notas y en el CMS. El número entre paréntesis es la ficha de la nota de arriba donde se ve.</p>
     <div class="cols">
@@ -606,6 +620,7 @@ body.limpio .a.hl{outline:none}
         <li>Línea «Tipo de nota» al final del texto, con la definición en el ícono ⓘ (3).</li>
         <li>Sello de TTP junto a «Seguir a La Capital en Google», cuando TTP apruebe la incorporación (2).</li>
         <li>Cuadro del autor al pie de las notas firmadas: foto, nombre, cargo, especialidad y el botón «Ver biografía y sus notas» (6).</li>
+        <li>Notas con más de un autor: todos los nombres en la firma, un cuadro por autor y <code>author</code> como lista en el schema.</li>
         <li>En el <code>author</code> de la nota: <code>knowsAbout</code>, <code>knowsLanguage</code>, <code>workLocation</code> y <code>contactPoint</code>, los mismos datos que ya salen en la página del autor (según el tipo de firma).</li>
         <li>En la ficha de autor, el campo «Institución o medio», para las firmas de tipo Externo. Firma, cuadro del autor y <code>author</code> según el tipo de firma.</li>
       </ul></div>
